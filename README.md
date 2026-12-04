@@ -43,6 +43,7 @@ Best is to set the adapter to Debug log mode (Instances -> Expert mode -> Column
 
 ### __WORK IN PROGRESS__
 * (Apollon77) Makes adapter compatible with Node.js 24
+* (@GermanBluefox) In serial mode, the used serial port is reported to js-controller 8, which warns when a port is used twice
 
 ### 2.7.0 (2024-04-05)
 * (Apollon77) Adds IPv6 support for TCP connections
