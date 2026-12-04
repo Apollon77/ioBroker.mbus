@@ -17,6 +17,7 @@
 const fs = require('fs');
 const utils = require('@iobroker/adapter-core'); // Get common adapter utils
 const MbusMaster = require('node-mbus');
+const { registerUsedResource } = require('./lib/usedResources');
 let   SerialPort;
 let   waitForScan;
 
@@ -640,6 +641,12 @@ function onConnect(err) {
         setConnected(false);
     } else {
         setConnected(true);
+        if (adapter.config.type === 'serial') {
+            registerUsedResource(adapter, 'serialPort', {
+                port: adapter.config.serialPort,
+                baudRate: parseInt(adapter.config.serialBaudRate, 10)
+            }).catch(() => {});
+        }
     }
 }
 
